@@ -1,0 +1,5 @@
+Name,Why,Trigger,Alert set in Kite
+Infosys (NSE:INFY),"Example: IT services, steady cash flow","Buy in two parts, or price <= Rs1,400",no
+HDFC Bank (NSE:HDFCBANK),Example: large private bank,"Buy in parts while price <= Rs1,600",no
+EVENT until 31-Mar-2027: Infosys (NSE:INFY) results,Example of a dated watch: the terminal checks it daily until the date,Check price and volume vs normal,no
+Vanguard S&P 500 ETF (VOO),Example US name,Price at or below $500,no

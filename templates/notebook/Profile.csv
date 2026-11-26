@@ -1,0 +1,14 @@
+Item,Value,Date set
+CURRENT SETTINGS: the terminal reads every row from here down to the HISTORY line,,01-Jan-2027
+Goal,Long-term wealth; beat the Nifty 50 after tax without deeper falls,01-Jan-2027
+Target mix,"Index core 30%, gold 10%, own stocks 40%, international 15%, cash 5%",01-Jan-2027
+Limit per stock,10% of portfolio,01-Jan-2027
+Limit per sector,25% of portfolio,01-Jan-2027
+Limit gold,15% of portfolio,01-Jan-2027
+Limit international,20% of portfolio,01-Jan-2027
+Stock buy rule,Buy a shortlisted stock unless its price is more than 20% above its 200-day average,01-Jan-2027
+Planned buy: example,Rs1L: 200 NIFTYBEES and 300 GOLDBEES; the rest stays as cash,01-Jan-2027
+New-money rule,Each new amount fills the part furthest below its target first,01-Jan-2027
+US investing,Via a US investing account; wait until the international part is below target,01-Jan-2027
+When the plan can change,Any time I decide; every change is logged on the History tab,01-Jan-2027
+HISTORY: earlier values of these rows are on the History tab,,

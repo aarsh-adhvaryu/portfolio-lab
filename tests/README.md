@@ -5,14 +5,13 @@ localStorage), a fake artifact store (which returns frozen objects, like the rea
 Parallel Search, Alpha Vantage and the model (`sample`). All data is synthetic, except `fixtures/infy_daily.json`, which is public
 INFY daily candles.
 
-Run each file with Node 18 or newer:
+Run them all with Node 18 or newer (no install step):
 
 ```
-cd tests
-for f in *.test.js; do node "$f"; done
+npm test
 ```
 
-Each prints `ERRORS 0` when it passes.
+`run-all.js` runs each `*.test.js` in its own process; a file passes when it prints `ERRORS 0`. One file: `node tests/setup.test.js`.
 
 | File | What it checks |
 |---|---|
@@ -20,6 +19,8 @@ Each prints `ERRORS 0` when it passes.
 | screens-notebook-us.test.js | Desk, Lab and US screens, notebook reads, the US buy plan |
 | monitor-and-catchup.test.js | `/monitor`, name to symbol lookup, the "while you were away" catch-up |
 | notebook-watchlist.test.js | watchlist edits go to the Watchlist tab (never Profile), approval cards, alert levels |
-| memory-calc-deepdesk.test.js | memory, the calculator, the money plan, sending jobs to the deep desk |
+| memory-calc-deepdesk.test.js | memory, the calculator, the money plan with planned buys, sending jobs to the deep desk |
 | deep-desk-timing.test.js | "now", "after close", "before open", "at 7pm", "tomorrow" scheduling |
 | frozen-store.test.js | every loader copes with frozen store objects |
+| setup.test.js | first run with no notebook, `/notebook <link>`, the setting saved and read back |
+| template.test.js | the notebook template parses into mix, limits, the pause rule, a planned buy and watchlist keys |

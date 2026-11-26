@@ -8,3 +8,4 @@ secrets*
 *.xlsx
 *.csv
 !tests/fixtures/*
+!templates/notebook/*

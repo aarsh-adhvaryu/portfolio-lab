@@ -1,0 +1,17 @@
+{
+  "contract": "0.2.99",
+  "capabilities": {
+    "db": {},
+    "desktop": {},
+    "user": {},
+    "sample": {"images": true},
+    "mcp": {
+      "servers": [
+        {"server": "kite", "tools": ["market", "portfolio"]},
+        {"server": "Parallel Search", "tools": ["web_search", "web_fetch"]},
+        {"server": "Google Sheets", "tools": ["get_values", "update_values", "append_values"]},
+        {"server": "Alpha Vantage MCP Server", "tools": ["GLOBAL_QUOTE", "TIME_SERIES_DAILY"]}
+      ]
+    }
+  }
+}
