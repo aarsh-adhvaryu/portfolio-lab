@@ -1,0 +1,13 @@
+const H=require('./harness.js');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{ await sleep(2500); const T=H.T(),X=globalThis.X,S=T.S,D=T.D;
+ console.log('md', X.mdLite('**Short answer:** IT led.\n\n- **Biggest:** IT +3.66%\n- Weak *FMCG*\n1) one\n2) two\n(looked at: sectors)'));
+ console.log('events', JSON.stringify(X.nbEvents()));
+ console.log('mon cmd', await T.command('monitor TATAPOWER below 300 for 5 days'));
+ console.log('mon list', await T.command('monitor'));
+ console.log('watch saved mon', JSON.stringify(S.watch.find(w=>w.key==='NSE:TATAPOWER')));
+ S.quotes['NSE:JPL']={...S.quotes['NSE:JPL'], last_price:1300, volume: 9e9, ohlc:{...S.quotes['NSE:JPL'].ohlc, close:1397.6}};
+ D.on=true; D.queue.length=0; X.detectMonitored(); console.log('queued', D.queue.map(q=>q.kind+': '+q.text.slice(0,110)), 'seen', Object.keys(D.seen).filter(k=>/mon/.test(k)));
+ D.snap={at:Date.now()-20*36e5,tot:600000,px:{'NSE:INFY':1100,'NSE:NIFTY 50':25500,'NSE:TCS':2400}}; await X.whileAway(); console.log('away', D.feed.find(f=>f.kind==='While you were away')?.text);
+ console.log('unmon', await T.command('unmonitor TATAPOWER'), '|', await T.command('unmonitor JPL'));
+ const wl=T.tools(true).find(t=>t.name==='watchlist'); console.log('auto monitor', JSON.stringify(await wl.execute({action:'monitor',symbol:'DMART',below:3400})));
+ console.log('ERRORS',H.errs.length,H.errs.slice(0,4).join('\n')); process.exit(0); })();
